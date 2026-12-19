@@ -1138,7 +1138,10 @@ async fn timed_trajectory_applies_button_edges_and_scroll_once_at_capture_offset
 #[tokio::test(start_paused = true)]
 async fn physical_takeover_drops_remaining_motor_rows_during_held_drag() {
     let (io, control, pending) = trajectory().await;
+    // Motion alone does not pause by default in this fork; trigger pause with a key press.
     io.physical(InputKind::Motion { dx: -10., dy: 0. });
+    assert_eq!(control.status().await.unwrap().state, SessionState::Running);
+    io.physical(key("a"));
     until_state(&control, SessionState::Paused).await;
     assert!(pending.await.unwrap().is_err());
     assert!(io.trace.lock().unwrap().contains(&"release"));
@@ -1885,9 +1888,9 @@ async fn with_stalled_audio(
 
 #[tokio::test(start_paused = true)]
 async fn physical_input_during_local_speech_cleanup_still_takes_over() {
+    // Motion alone does not pause by default in this fork.
     for kind in [
         key("Key"),
-        InputKind::Motion { dx: 10., dy: 0. },
         InputKind::Button {
             button: MouseButton::Left,
             pressed: true,
