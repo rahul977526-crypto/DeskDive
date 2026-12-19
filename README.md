@@ -37,6 +37,11 @@
 
 DeskDive gives any AI model (or existing coding agent) low-latency screen observation, pointer/keyboard control, and click-through overlays with no Electron shell and no CUDA requirement. Physical mouse or keyboard input pauses execution immediately, and risky actions wait for a local `Confirm` click that external MCP clients cannot approve or bypass.
 
+> **Fork modification (based on [`lymvista/DeskDive`](https://github.com/lymvista/DeskDive) v0.4.0, MIT OR Apache-2.0):**
+> - Modified `src/control/owner.rs` so **pointer motion alone no longer pauses automation by default** (prevents accidental mouse bumps or wireless sensor drift from interrupting sessions).
+> - **Escape**, **double-Escape** (350 ms terminate), **HUD Stop**, **mouse clicks** outside the overlay, **scroll**, and **keyboard presses** still pause or stop DeskDive immediately.
+> - To restore the original pointer-motion pause behavior, set `DESKDIVE_MOUSE_PAUSE_DEADBAND=<px>` (for example, `DESKDIVE_MOUSE_PAUSE_DEADBAND=6 deskdive run`).
+
 ---
 
 ## Install

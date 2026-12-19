@@ -724,11 +724,28 @@ impl Owner {
                 }
             }
             InputKind::Key { pressed, .. } => pressed,
-            // The user must be able to move the pointer to a trusted decision.
+            // Moving the mouse alone no longer pauses automation by default,
+            // so accidental bumps or wireless drift do not stop DeskDive.
+            // Escape, double-Escape, HUD Stop, clicks, scrolls, and key presses
+            // still pause or terminate immediately. Set DESKDIVE_MOUSE_PAUSE_DEADBAND=<px>
+            // to restore pointer-motion pause (e.g. 6).
             InputKind::Motion { dx, dy } => {
-                running
-                    && dx.hypot(dy) > self.config.deadband_px
-                    && self.overlay.active_trusted().is_none()
+                static MOTION_DEADBAND: std::sync::OnceLock<Option<f64>> =
+                    std::sync::OnceLock::new();
+                let deadband = *MOTION_DEADBAND.get_or_init(|| {
+                    std::env::var("DESKDIVE_MOUSE_PAUSE_DEADBAND")
+                        .ok()
+                        .and_then(|v| v.parse::<f64>().ok())
+                        .filter(|v| v.is_finite() && *v >= 0.)
+                });
+                match deadband {
+                    Some(px) => {
+                        running
+                            && dx.hypot(dy) > px
+                            && self.overlay.active_trusted().is_none()
+                    }
+                    None => false,
+                }
             }
             InputKind::Button {
                 pressed,
