@@ -88,7 +88,13 @@ async fn epoch_12_physical_takeover_permanently_rejects_delayed_proposal_in_epoc
     owner.command("look for the file".into()).await.unwrap();
     let old = envelope(&owner.status().await.unwrap());
     let (ctx, stream) = io.brains.lock().unwrap().last().unwrap().clone();
+    // Motion alone does not pause by default in this fork; trigger pause with a key press.
     io.physical(InputKind::Motion { dx: 40., dy: 0. });
+    assert_eq!(owner.status().await.unwrap().state, SessionState::Running);
+    io.physical(InputKind::Key {
+        key: "a".into(),
+        pressed: true,
+    });
     let paused = wait_for(SessionState::Paused, &owner).await;
     assert!(ctx.cancellation_token.is_cancelled());
     assert_eq!(paused.execution_epoch, ExecutionEpoch(13));

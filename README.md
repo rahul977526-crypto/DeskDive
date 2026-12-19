@@ -57,15 +57,16 @@ Read https://raw.githubusercontent.com/lymvista/DeskDive/main/skills/deskdive/SK
 ### Install directly
 
 ```sh
-# Linux or macOS (Linux release archives include Wayland support)
-curl -fsSL https://raw.githubusercontent.com/lymvista/DeskDive/main/scripts/install.sh | sh
+# From source — installs THIS fork with mouse-motion pause disabled by default
+# (Rust 1.89+; add --features wayland on Linux)
+cargo install --locked --git https://github.com/rahul977526-crypto/DeskDive
 
-# From source (Rust 1.89+; add --features wayland on Linux)
-cargo install --locked --git https://github.com/lymvista/DeskDive
+# Upstream v0.4.0 prebuilt binary (Linux or macOS; does NOT include this fork's change)
+curl -fsSL https://raw.githubusercontent.com/lymvista/DeskDive/main/scripts/install.sh | sh
 ```
 
 ```powershell
-# Windows (PowerShell)
+# Upstream v0.4.0 prebuilt binary on Windows (PowerShell; does NOT include this fork's change)
 irm https://raw.githubusercontent.com/lymvista/DeskDive/main/scripts/install.ps1 | iex
 ```
 

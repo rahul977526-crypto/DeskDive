@@ -740,9 +740,7 @@ impl Owner {
                 });
                 match deadband {
                     Some(px) => {
-                        running
-                            && dx.hypot(dy) > px
-                            && self.overlay.active_trusted().is_none()
+                        running && dx.hypot(dy) > px && self.overlay.active_trusted().is_none()
                     }
                     None => false,
                 }

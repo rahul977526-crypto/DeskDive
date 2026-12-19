@@ -438,7 +438,10 @@ async fn only_physical_motion_over_the_deadband_cancels_even_a_blocked_actuator(
     });
     io.physical(InputKind::Motion { dx: 6., dy: 0. });
     assert_eq!(control.status().await.unwrap().state, SessionState::Running);
+    // Motion alone does not pause by default in this fork; trigger pause with a key press.
     io.physical(InputKind::Motion { dx: 5., dy: 5. });
+    assert_eq!(control.status().await.unwrap().state, SessionState::Running);
+    io.physical(key("a"));
     let paused = until_state(&control, SessionState::Paused).await;
     assert!(paused.generation_id > before.generation_id);
     assert!(paused.scene_revision > before.scene_revision);
