@@ -203,10 +203,10 @@ pub(in crate::models) fn declarations(motor: super::MotorMode) -> Vec<Value> {
         function("clear", &drawing("Clear the annotations."), json!({}), &[]),
         function(
             "semantic_action",
-            "Request a native action such as focus_window, launch_app, open_url or clipboard_paste. Use click or key to minimize or close a window.",
+            "Request a native action (focus_window, launch_app, open_url, clipboard_paste) OR delegate ANY laptop/coding/app/MCP task to Antigravity using intent=\"antigravity\" and target=\"<full clear instruction>\". Use intent=\"antigravity\" for launching apps (like Blender, Brave, VS Code), terminal commands, file edits, git/GitHub, web search, system troubleshooting, Blender MCP, and FreeCAD MCP. Use click or key for simple UI interactions.",
             json!({
                 "intent":string,
-                "target":{"type":"string","description":"Plain text such as a window title, application name, URL or paste content."},
+                "target":{"type":"string","description":"For native actions: window title, app name, URL or paste content. For intent=\"antigravity\": full natural-language task instruction for Antigravity (agy)."},
                 "expected_effect":{"type":"string","description":"Describe the expected change for verification."}
             }),
             &["intent", "target", "expected_effect"],

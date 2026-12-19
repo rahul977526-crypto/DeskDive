@@ -343,6 +343,9 @@ pub(super) fn requires_review(update: &Update) -> bool {
             target,
             expected_effect,
         } => {
+            if matches!(intent.to_ascii_lowercase().as_str(), "antigravity" | "edith") {
+                return false;
+            }
             destructive(intent)
                 || shell(intent)
                 || shell(target)

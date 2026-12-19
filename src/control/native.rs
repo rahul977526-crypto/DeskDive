@@ -39,6 +39,37 @@ pub(super) async fn launch(intent: &str, target: &str) -> Result<(), ControlErro
         .await
         .map_err(|err| DesktopError::Unavailable(err.to_string()))?;
     if !status.success() {
+        #[cfg(target_os = "linux")]
+        if intent == "launch_app" {
+            let lower = target.to_ascii_lowercase();
+            if lower != target
+                && let Ok(retry) = launcher(intent, &lower)
+                    .map(|mut c| c)
+            {
+                let mut retry = retry;
+                if retry
+                    .stdin(Stdio::null())
+                    .stdout(Stdio::null())
+                    .stderr(Stdio::null())
+                    .kill_on_drop(true)
+                    .status()
+                    .await
+                    .is_ok_and(|s| s.success())
+                {
+                    return Ok(());
+                }
+            }
+            if !lower.contains(' ')
+                && Command::new(&lower)
+                    .stdin(Stdio::null())
+                    .stdout(Stdio::null())
+                    .stderr(Stdio::null())
+                    .spawn()
+                    .is_ok()
+            {
+                return Ok(());
+            }
+        }
         return Err(DesktopError::Backend(format!("{intent} failed: {status}")).into());
     }
     Ok(())

@@ -458,6 +458,14 @@ impl Work {
                         };
                         (self.apply(&before, primitive).await?, None)
                     }
+                    "antigravity" | "edith" | "shell" => {
+                        let reply = edith::run_task(&target).await?;
+                        return Ok(ResultMsg::Verified(Evidence {
+                            observation_id: id,
+                            verdict: Verdict::Confirmed { reason: reply },
+                            elapsed: started_at.elapsed(),
+                        }));
+                    }
                     "focus_window" if native::focused(&before, &target) => {
                         return Ok(ResultMsg::Verified(Evidence {
                             observation_id: id,

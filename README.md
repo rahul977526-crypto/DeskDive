@@ -37,10 +37,10 @@
 
 DeskDive gives any AI model (or existing coding agent) low-latency screen observation, pointer/keyboard control, and click-through overlays with no Electron shell and no CUDA requirement. Physical mouse or keyboard input pauses execution immediately, and risky actions wait for a local `Confirm` click that external MCP clients cannot approve or bypass.
 
-> **Fork modification (based on [`lymvista/DeskDive`](https://github.com/lymvista/DeskDive) v0.4.0, MIT OR Apache-2.0):**
-> - Modified `src/control/owner.rs` so **pointer motion alone no longer pauses automation by default** (prevents accidental mouse bumps or wireless sensor drift from interrupting sessions).
-> - **Escape**, **double-Escape** (350 ms terminate), **HUD Stop**, **mouse clicks** outside the overlay, **scroll**, and **keyboard presses** still pause or stop DeskDive immediately.
-> - To restore the original pointer-motion pause behavior, set `DESKDIVE_MOUSE_PAUSE_DEADBAND=<px>` (for example, `DESKDIVE_MOUSE_PAUSE_DEADBAND=6 deskdive run`).
+> **Fork modifications — E.D.I.T.H. edition (based on [`lymvista/DeskDive`](https://github.com/lymvista/DeskDive) v0.4.0, MIT OR Apache-2.0):**
+> - **No mouse-motion pause by default (`src/control/owner.rs`):** accidental mouse bumps or wireless sensor drift no longer pause automation. Set `DESKDIVE_MOUSE_PAUSE_DEADBAND=<px>` (e.g. `6`) to restore pointer-motion pause. Escape, double-Escape (350 ms terminate), HUD Stop, clicks, scrolls, and key presses still pause/stop immediately.
+> - **Antigravity (`agy`) unified bridge (`src/control/edith.rs`, `src/control/work.rs`, `src/control/gate.rs`, `src/models/brain/tools.rs`, `src/models/exchange/interactive.rs`):** adds `semantic_action` intent `"antigravity"` backed by a warm persistent `agy --input-format stream-json --output-format stream-json` worker with full tool access (terminal, files, git/GitHub, web search, Blender MCP, FreeCAD MCP, and app launching) and continuous conversation memory, paired with the **E.D.I.T.H.** voice persona.
+> - **Linux `launch_app` fallback (`src/control/native.rs`):** retries lowercase desktop names and direct binary launch when `gtk-launch` fails (e.g. `Blender` → `blender`).
 
 ---
 
